@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>打击走私人物关系 3D 研判 Demo</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">ANTI-SMUGGLING INTELLIGENCE</p>
+          <div class="title-row">
+            <h1>打击走私 · 人物关系研判</h1>
+            <span class="context-tag">虚构演示</span>
+            <span id="dataset-summary" class="context-tag">严格树数据</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <form id="person-search-form" class="person-search" role="search">
+            <label class="sr-only" for="person-search">搜索姓名或角色</label>
+            <input
+              id="person-search"
+              name="person"
+              list="person-options"
+              autocomplete="off"
+              placeholder="搜索姓名或角色"
+            />
+            <datalist id="person-options"></datalist>
+            <button type="submit">定位</button>
+          </form>
+
+          <div class="layout-switcher" role="group" aria-label="布局方式">
+            <button
+              class="layout-button is-active"
+              data-layout="hierarchy"
+              type="button"
+              aria-pressed="true"
+            >层级架构</button>
+            <button
+              class="layout-button"
+              data-layout="force"
+              type="button"
+              aria-pressed="false"
+            >关系网络</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="analysis-workspace">
+        <section
+          class="universe-panel"
+          aria-label="可交互的打击走私人物三维关系图谱"
+        >
+          <div id="org-universe" class="org-universe"></div>
+          <div id="loading" class="loading-state">正在构建人物关系图谱…</div>
+
+          <div class="canvas-toolbar" aria-label="画布控制">
+            <div class="depth-control" role="group" aria-label="显示层级">
+              <span class="toolbar-label">显示层级</span>
+            </div>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <span id="node-visual-status" class="label-status">卡片：姓名 + 角色</span>
+            <button id="motion-toggle" class="utility-button" type="button" aria-pressed="true">环境动效：开</button>
+            <button id="reset-view" class="utility-button" type="button">复位视图</button>
+          </div>
+
+          <p id="search-status" class="search-status" aria-live="polite"></p>
+          <div class="hint-card" aria-label="操作提示">
+            <span id="primary-gesture">拖拽平移</span>
+            <span>滚轮缩放</span>
+            <span>点击人物查看上下级</span>
+            <span>Esc 清除选择</span>
+          </div>
+          <div id="graph-stats" class="graph-stats" aria-live="polite"></div>
+        </section>
+
+        <aside id="intel-panel" class="intel-panel" aria-labelledby="intel-title">
+          <div class="panel-heading">
+            <p class="panel-kicker">研判对象</p>
+            <h2 id="intel-title">选择人员开始研判</h2>
+            <p id="selection-role" class="selection-role">点击人物节点，或通过姓名 / 角色进行定位。</p>
+          </div>
+
+          <div id="selection-badge" class="selection-badge is-empty">未选择</div>
+          <dl class="intel-facts">
+            <div>
+              <dt>所属星团</dt>
+              <dd id="selection-cluster">—</dd>
+            </div>
+            <div>
+              <dt>组织位置</dt>
+              <dd id="selection-depth">—</dd>
+            </div>
+            <div>
+              <dt>直属上级</dt>
+              <dd id="selection-parent">—</dd>
+            </div>
+            <div>
+              <dt>直属下级</dt>
+              <dd id="selection-children">—</dd>
+            </div>
+          </dl>
+
+          <section class="intel-section" aria-labelledby="path-title">
+            <h3 id="path-title">组织路径</h3>
+            <p id="selection-path" class="path-text">尚未选择研判对象</p>
+          </section>
+
+          <section class="intel-section" aria-labelledby="summary-title">
+            <h3 id="summary-title">演示说明</h3>
+            <p id="selection-bio" class="bio-text">本页面仅使用虚构数据展示组织层级，不构成案件事实或人员定性。</p>
+          </section>
+
+          <button id="focus-parent" class="parent-button" type="button" hidden>定位直属上级</button>
+
+          <section class="legend-section" aria-labelledby="legend-title">
+            <h3 id="legend-title">图谱图例</h3>
+            <ul class="legend-list">
+              <li><span class="legend-node is-leader" aria-hidden="true"></span>暖色大节点：组织总头目</li>
+              <li><span class="legend-node" aria-hidden="true"></span>冷蓝节点：组织成员</li>
+              <li><span class="legend-line is-core" aria-hidden="true"></span>核心隶属</li>
+              <li><span class="legend-line" aria-hidden="true"></span>组织隶属</li>
+            </ul>
+            <p id="legend-note" class="legend-note">全部节点始终显示姓名与角色；点击或搜索后会突出目标、祖先路径与直属下级。</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

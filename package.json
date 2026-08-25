@@ -1,0 +1,61 @@
+{
+  "name": "org-universe-3d",
+  "private": false,
+  "version": "0.1.0",
+  "description": "A lightweight, extensible Three.js component for strict organization trees in hierarchy and 3D galaxy views.",
+  "license": "MIT",
+  "author": "1147046772",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1147046772/org-universe-3d.git"
+  },
+  "homepage": "https://github.com/1147046772/org-universe-3d#readme",
+  "bugs": {
+    "url": "https://github.com/1147046772/org-universe-3d/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test",
+    "build": "vite build",
+    "build:lib": "vite build --config vite.lib.config.js",
+    "benchmark": "node scripts/benchmark-layouts.js",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "npm run test && npm run build && npm run build:lib"
+  },
+  "main": "./dist-lib/org-universe-3d.js",
+  "module": "./dist-lib/org-universe-3d.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./dist-lib/org-universe-3d.js"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "files": [
+    "dist-lib",
+    "src/index.d.ts",
+    "src/styles.css",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "three.js",
+    "3d-visualization",
+    "organization-chart",
+    "tree-layout",
+    "relationship-network"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "peerDependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "three": "0.185.1",
+    "vite": "8.2.2"
+  }
+}
